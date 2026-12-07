@@ -16,7 +16,7 @@ def test_purchase_one_seat():
         booking = r.json()
         created.append(booking["id"])
         assert booking["status"] == "HELD"
-        assert booking["total_uah"] == seat["price_uah"]
+        assert booking["total_uah"] == seat["price_uah"], f"trace_id: {r.headers.get('X-Trace-Id')}"
 
         # 4. Підтвердження
         r = client.post(f"/bookings/{booking['id']}/confirm")
