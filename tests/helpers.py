@@ -5,7 +5,7 @@ import uuid
 import httpx
 
 BASE_URL = "http://localhost:8080/api/v1"
-PASSWORD = os.environ["KVYT_PASSWORD"]
+PASSWORD = "Passw0rd!" 
 
 
 def new_user():
